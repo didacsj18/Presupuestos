@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presupuesto - Proyecto Wellness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #2c2c2c;
+            --color-secondary: #816356;
+            --color-accent: #a38b7a;
+            --color-light: #f8f6f3;
+            --color-cream: #faf9f7;
+            --color-text: #3d3d3d;
+            --color-text-light: #6b6b6b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 300;
+            color: var(--color-text);
+            background-color: var(--color-cream);
+            line-height: 1.7;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--color-primary) 0%, #1a1a1a 100%);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 400;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        header .subtitle {
+            font-size: 1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 30px;
+        }
+
+        header .meta {
+            font-size: 0.85rem;
+            color: #999;
+            letter-spacing: 2px;
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #e8e4df;
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 500;
+            color: var(--color-primary);
+            margin-bottom: 40px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-align: center;
+        }
+
+        h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--color-secondary);
+            margin: 40px 0 25px;
+            letter-spacing: 2px;
+        }
+
+        /* Summary Box */
+        .summary-box {
+            background: white;
+            border-radius: 8px;
+            padding: 50px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .summary-box .total-label {
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--color-text-light);
+            margin-bottom: 15px;
+        }
+
+        .summary-box .total-amount {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--color-secondary);
+            font-weight: 600;
+        }
+
+        .summary-box .recommendation {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 1px solid #eee;
+            font-size: 1.1rem;
+            color: var(--color-primary);
+        }
+
+        .summary-box .recommendation strong {
+            color: var(--color-secondary);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+        }
+
+        th {
+            background: var(--color-primary);
+            color: white;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            padding: 18px 20px;
+            text-align: left;
+        }
+
+        td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #f0ede9;
+            font-size: 0.9rem;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover {
+            background-color: var(--color-light);
+        }
+
+        .price {
+            font-weight: 500;
+            color: var(--color-secondary);
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .subtotal-row {
+            background: var(--color-light);
+            font-weight: 500;
+        }
+
+        .subtotal-row td {
+            border-top: 2px solid var(--color-accent);
+        }
+
+        /* Phase Cards */
+        .phase-card {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+        }
+
+        .phase-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0ede9;
+        }
+
+        .phase-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3rem;
+            color: var(--color-accent);
+            opacity: 0.5;
+            font-weight: 600;
+        }
+
+        .phase-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--color-primary);
+            letter-spacing: 1px;
+        }
+
+        .phase-price {
+            font-size: 1.1rem;
+            color: var(--color-secondary);
+            font-weight: 500;
+        }
+
+        .deliverables {
+            background: var(--color-light);
+            border-radius: 6px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        .deliverables h4 {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-text-light);
+            margin-bottom: 15px;
+        }
+
+        .deliverables ul {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .deliverables li {
+            font-size: 0.85rem;
+            color: var(--color-text);
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .deliverables li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            width: 6px;
+            height: 6px;
+            background: var(--color-accent);
+            border-radius: 50%;
+        }
+
+        .duration {
+            display: inline-block;
+            background: var(--color-secondary);
+            color: white;
+            font-size: 0.7rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+
+        /* Packages */
+        .packages {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .package {
+            background: white;
+            border-radius: 8px;
+            padding: 35px;
+            text-align: center;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .package:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .package.recommended {
+            border: 2px solid var(--color-secondary);
+            position: relative;
+        }
+
+        .package.recommended::before {
+            content: 'RECOMENDADO';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-secondary);
+            color: white;
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        .package-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+        }
+
+        .package-price {
+            font-size: 1.3rem;
+            color: var(--color-secondary);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .package-features {
+            list-style: none;
+            text-align: left;
+            font-size: 0.85rem;
+            color: var(--color-text-light);
+        }
+
+        .package-features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #f5f3f0;
+        }
+
+        .package-features li:last-child {
+            border-bottom: none;
+        }
+
+        /* Timeline */
+        .timeline {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+        }
+
+        .timeline-visual {
+            display: flex;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .timeline-month {
+            flex: 1;
+            text-align: center;
+            padding: 15px 10px;
+            background: var(--color-light);
+            border-right: 1px solid white;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--color-text-light);
+        }
+
+        .timeline-month:last-child {
+            border-right: none;
+        }
+
+        .timeline-bars {
+            margin-top: 20px;
+        }
+
+        .timeline-bar {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .timeline-bar-label {
+            width: 180px;
+            font-size: 0.8rem;
+            color: var(--color-text-light);
+        }
+
+        .timeline-bar-track {
+            flex: 1;
+            height: 24px;
+            background: var(--color-light);
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .timeline-bar-fill {
+            position: absolute;
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-secondary) 0%, var(--color-accent) 100%);
+            border-radius: 4px;
+        }
+
+        /* Notes */
+        .notes {
+            background: var(--color-light);
+            border-radius: 8px;
+            padding: 35px;
+        }
+
+        .notes ul {
+            list-style: none;
+        }
+
+        .notes li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e8e4df;
+            font-size: 0.9rem;
+        }
+
+        .notes li:last-child {
+            border-bottom: none;
+        }
+
+        .notes strong {
+            color: var(--color-secondary);
+        }
+
+        /* Conditions */
+        .conditions-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+
+        .condition-box {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.04);
+        }
+
+        .condition-box h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            letter-spacing: 1px;
+        }
+
+        .condition-box ul {
+            list-style: none;
+            font-size: 0.85rem;
+        }
+
+        .condition-box li {
+            padding: 8px 0;
+            color: var(--color-text-light);
+            border-bottom: 1px solid #f5f3f0;
+        }
+
+        .condition-box li:last-child {
+            border-bottom: none;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--color-primary);
+            color: white;
+            padding: 50px 0;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 10px;
+        }
+
+        footer .validity {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--color-accent);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+                letter-spacing: 4px;
+            }
+
+            .container {
+                padding: 0 20px;
+            }
+
+            .packages {
+                grid-template-columns: 1fr;
+            }
+
+            .conditions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .deliverables ul {
+                grid-template-columns: 1fr;
+            }
+
+            .phase-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Proyecto Wellness</h1>
+            <p class="subtitle">Presupuesto de Desarrollo de Marca</p>
+            <p class="meta">Enero 2026 | Propuesta Orientativa v1.0</p>
+        </div>
+    </header>
+
+    <section>
+        <div class="container">
+            <h2>Resumen de Inversi&oacute;n</h2>
+
+            <div class="summary-box">
+                <p class="total-label">Inversi&oacute;n Total del Proyecto</p>
+                <p class="total-amount">&euro;108.800 - &euro;191.000</p>
+                <p class="recommendation">
+                    Inversi&oacute;n media recomendada: <strong>&euro;145.000 - &euro;155.000</strong>
+                </p>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fase</th>
+                        <th style="text-align: right;">Inversi&oacute;n</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1. Descubrimiento y Estrategia</td>
+                        <td class="price">&euro;13.000 - &euro;21.500</td>
+                    </tr>
+                    <tr>
+                        <td>2. Identidad de Marca</td>
+                        <td class="price">&euro;11.800 - &euro;20.000</td>
+                    </tr>
+                    <tr>
+                        <td>3.1 Web & Ecommerce</td>
+                        <td class="price">&euro;37.000 - &euro;62.000</td>
+                    </tr>
+                    <tr>
+                        <td>3.2 Redes Sociales</td>
+                        <td class="price">&euro;8.000 - &euro;13.000</td>
+                    </tr>
+                    <tr>
+                        <td>4. Contenidos y Producci&oacute;n</td>
+                        <td class="price">&euro;18.500 - &euro;39.500</td>
+                    </tr>
+                    <tr>
+                        <td>5. Estrategia Comercial</td>
+                        <td class="price">&euro;10.000 - &euro;16.500</td>
+                    </tr>
+                    <tr>
+                        <td>6. Asesor&iacute;a de Producto</td>
+                        <td class="price">&euro;5.000 - &euro;8.500</td>
+                    </tr>
+                    <tr>
+                        <td>7. Gesti&oacute;n del Proyecto</td>
+                        <td class="price">&euro;5.500 - &euro;10.000</td>
+                    </tr>
+                    <tr class="subtotal-row">
+                        <td><strong>TOTAL</strong></td>
+                        <td class="price"><strong>&euro;108.800 - &euro;191.000</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Desglose por Fases</h2>
+
+            <!-- Fase 1 -->
+            <div class="phase-card">
+                <div class="phase-header">
+                    <div>
+                        <span class="phase-number">01</span>
+                        <h3 class="phase-title">Descubrimiento y Estrategia</h3>
+                    </div>
+                    <span class="phase-price">&euro;13.000 - &euro;21.500</span>
+                </div>
+
+                <table>
+                    <tr>
+                        <td>Workshop / Kick-off</td>
+                        <td class="price">&euro;1.500 - &euro;2.500</td>
+                    </tr>
+                    <tr>
+                        <td>Investigaci&oacute;n de mercado y competencia</td>
+                        <td class="price">&euro;2.500 - &euro;4.000</td>
+                    </tr>
+                    <tr>
+                        <td>Definici&oacute;n de p&uacute;blico objetivo y buyer personas</td>
+                        <td class="price">&euro;1.500 - &euro;2.500</td>
+                    </tr>
+                    <tr>
+                        <td>Propuesta de valor y territorio de marca</td>
+                        <td class="price">&euro;2.000 - &euro;3.000</td>
+                    </tr>
+                    <tr>
+                        <td>Naming (si aplica)</td>
+                        <td class="price">&euro;2.000 - &euro;4.000</td>
+                    </tr>
+                    <tr>
+                        <td>Arquitectura de marca</td>
+                        <td class="price">&euro;1.500 - &euro;2.500</td>
+                    </tr>
+                    <tr>
+                        <td>Estrategia de comunicaci&oacute;n</td>
+                        <td class="price">&euro;2.000 - &euro;3.000</td>
+                    </tr>
+                </table>
+
+                <div class="deliverables">
+                    <h4>Entregables</h4>
+                    <ul>
+                        <li>Documento estrat&eacute;gico de marca</li>
+                        <li>Mapa de posicionamiento competitivo</li>
+                        <li>Informe de insights de mercado</li>
+                        <li>Buyer personas documentadas</li>
+                    </ul>
+                </div>
+                <span class="duration">4-6 semanas</span>
+            </div>
+
+            <!-- Fase 2 -->
+            <div class="phase-card">
+                <div class="phase-header">
+                    <div>
+                        <span class="phase-number">02</span>
+                        <h3 class="phase-title">Identidad de Marca</h3>
+                    </div>
+                    <span class="phase-price">&euro;11.800 - &euro;20.000</span>
+                </div>
+
+                <table>
+                    <tr>
+                        <td>Dise&ntilde;o de logotipo y versiones</td>
+                        <td class="price">&euro;3.000 - &euro;5.000</td>
+                    </tr>
+                    <tr>
+                        <td>Sistema crom&aacute;tico</td>
+                        <td class="price">&euro;1.000 - &euro;1.500</td>
+                    </tr>
+                    <tr>
+                        <td>Sistema tipogr&aacute;fico</td>
+                        <td class="price">&euro;800 - &euro;2.000</td>
+                    </tr>
+                    <tr>
+                        <td>Sistema gr&aacute;fico y elementos visuales</td>
+                        <td class="price">&euro;2.500 - &euro;4.000</td>
+                    </tr>
+                    <tr>
+                        <td>Tono de voz y personalidad verbal</td>
+                        <td class="price">&euro;1.500 - &euro;2.500</td>
+                    </tr>
+                    <tr>
+                        <td>Brand Book completo</td>
+                        <td class="price">&euro;3.000 - &euro;5.000</td>
+                    </tr>
+                </table>
+
+                <div class="deliverables">
+                    <h4>Entregables</h4>
+                    <ul>
+                        <li>Brand Book (60-100 p&aacute;ginas)</li>
+                        <li>Archivos maestros (AI, EPS, PNG, SVG)</li>
+                        <li>Kit de aplicaciones b&aacute;sicas</li>
+                        <li>Gu&iacute;a de tono de voz</li>
+                    </ul>
+                </div>
+                <span class="duration">4-6 semanas</span>
+            </div>
+
+            <!-- Fase 3.1 -->
+            <div class="phase-card">
+                <div class="phase-header">
+                    <div>
+                        <span class="phase-number">03</span>
+                        <h3 class="phase-title">Web & Ecommerce</h3>
+                    </div>
+                    <span class="phase-price">&euro;37.000 - &euro;62.000</span>
+                </div>
+
+                <table>
+                    <tr>
+                        <td>UX Research & Estrategia</td>
+                        <td class="price">&euro;3.500 - &euro;5.500</td>
+                    </tr>
+                    <tr>
+                        <td>UI Design</td>
+                        <td class="price">&euro;6.000 - &euro;10.000</td>
+                    </tr>
+                    <tr>
+                        <td>Desarrollo Frontend</td>
+                        <td class="price">&euro;8.000 - &euro;12.000</td>
+                    </tr>
+                    <tr>
+                        <td>Desarrollo Backend/CMS</td>
+                        <td class="price">&euro;10.000 - &euro;18.000</td>
+                    </tr>
+                    <tr>
+                        <td>Integraci&oacute;n Ecommerce</td>
+                        <td class="price">&euro;4.000 - &euro;7.000</td>
+                    </tr>
+                    <tr>
+                        <td>Pasarela de pago</td>
+                        <td class="price">&euro;1.500 - &euro;3.000</td>
+                    </tr>
+                    <tr>
+                        <td>SEO t&eacute;cnico inicial</td>
+                        <td class="price">&euro;2.000 - &euro;3.500</td>
+                    </tr>
+                    <tr>
+                        <td>Testing & QA</td>
+                        <td class="price">&euro;2.000 - &euro;3.000</td>
+                    </tr>
+                </table>
+
+                <div class="deliverables">
+                    <h4>Entregables</h4>
+                    <ul>
+                        <li>Web ecommerce operativa</li>
+                        <li>Panel de administraci&oacute;n</li>
+                        <li>Manual de uso del CMS</li>
+                        <li>Documentaci&oacute;n t&eacute;cnica</li>
+                    </ul>
+                </div>
+                <span class="duration">8-12 semanas</span>
+            </div>
+
+            <!-- Fase 3.2 -->
+            <div class="phase-card">
+                <div class="phase-header">
+                    <div>
+                        <span class="phase-number">03.2</span>
+                        <h3 class="phase-title">Redes Sociales</h3>
+                    </div>
+                    <span class="phase-price">&euro;8.000 - &euro;13.000</span>
+                </div>
+
+                <table>
+                    <tr>
+                        <td>Estrategia de canales</td>
+                        <td class="price">&euro;1.000 - &euro;1.500</td>
+                    </tr>
+                    <tr>
+                        <td>Dise&ntilde;o de plantillas</td>
+                        <td class="price">&euro;2.000 - &euro;3.500</td>
+                    </tr>
+                    <tr>
+                        <td>Gu&iacute;a de contenidos</td>
+                        <td class="price">&euro;1.500 - &euro;2.500</td>
+                    </tr>
+                    <tr>
+                        <td>Calendario inicial (3 meses)</td>
+                        <td class="price">&euro;1.000 - &euro;1.500</td>
+                    </tr>
+                    <tr>
+                        <td>Kit de lanzamiento (20-30 piezas)</td>
+                        <td class="price">&euro;2.500 - &euro;4.000</td>
+                    </tr>
+                </table>
+
+                <div class="deliverables">
+                    <h4>Entregables</h4>
+                    <ul>
+                        <li>Estrategia de redes documentada</li>
+                        <li>Templates editables</li>
+                        <li>Calendario de contenidos</li>
+                        <li>Pack piezas de lanzamiento</li>
+                    </ul>
+                </div>
+                <span class="duration">3-4 semanas</span>
+            </div>
+
+            <!-- Fase 4 -->
+            <div class="phase-card">
+                <div class="phase-header">
+                    <div>
+                        <span class="phase-number">04</span>
+                        <h3 class="phase-title">Contenidos y Producci&oacute;n</h3>
+                    </div>
+                    <span class="phase-price">&euro;18.500 - &euro;39.500</span>
+                </div>
+
+                <table>
+                    <tr>
+                        <td>Direcci&oacute;n creativa</td>
+                        <td class="price">&euro;2.500 - &euro;4.000</td>
+                    </tr>
+                    <tr>
+                        <td>Producci&oacute;n fotogr&aacute;fica (1-2 d&iacute;as)</td>
+                        <td class="price">&euro;5.000 - &euro;12.000</td>
+                    </tr>
+                    <tr>
+                        <td>Producci&oacute;n de video</td>
+                        <td class="price">&euro;6.000 - &euro;15.000</td>
+                    </tr>
+                    <tr>
+                        <td>Copywriting</td>
+                        <td class="price">&euro;3.000 - &euro;5.000</td>
+                    </tr>
+                    <tr>
+                        <td>Adaptaciones gr&aacute;ficas</td>
+                        <td class="price">&euro;2.000 - &euro;3.500</td>
+                    </tr>
+                </table>
+
+                <div class="deliverables">
+                    <h4>Entregables</h4>
+                    <ul>
+                        <li>Banco de im&aacute;genes (+100 fotos)</li>
+                        <li>Videos editados</li>
+                        <li>Textos para web y redes</li>
+                        <li>Adaptaciones por formato</li>
+                    </ul>
+                </div>
+                <span class="duration">3-5 semanas</span>
+            </div>
+
+            <!-- Fase 5 -->
+            <div class="phase-card">
+                <div class="phase-header">
+                    <div>
+                        <span class="phase-number">05</span>
+                        <h3 class="phase-title">Estrategia Comercial y Ventas</h3>
+                    </div>
+                    <span class="phase-price">&euro;10.000 - &euro;16.500</span>
+                </div>
+
+                <table>
+                    <tr>
+                        <td>Estrategia de pricing</td>
+                        <td class="price">&euro;1.500 - &euro;2.500</td>
+                    </tr>
+                    <tr>
+                        <td>Dise&ntilde;o del funnel de ventas</td>
+                        <td class="price">&euro;2.000 - &euro;3.500</td>
+                    </tr>
+                    <tr>
+                        <td>Customer journey</td>
+                        <td class="price">&euro;1.500 - &euro;2.500</td>
+                    </tr>
+                    <tr>
+                        <td>Plan de lanzamiento</td>
+                        <td class="price">&euro;2.500 - &euro;4.000</td>
+                    </tr>
+                    <tr>
+                        <td>Estrategia de tr&aacute;fico</td>
+                        <td class="price">&euro;2.500 - &euro;4.000</td>
+                    </tr>
+                </table>
+
+                <div class="deliverables">
+                    <h4>Entregables</h4>
+                    <ul>
+                        <li>Estrategia de pricing</li>
+                        <li>Mapa de customer journey</li>
+                        <li>Plan de lanzamiento</li>
+                        <li>Estrategia de adquisici&oacute;n</li>
+                    </ul>
+                </div>
+                <span class="duration">2-3 semanas</span>
+            </div>
+
+            <!-- Fase 6 -->
+            <div class="phase-card">
+                <div class="phase-header">
+                    <div>
+                        <span class="phase-number">06</span>
+                        <h3 class="phase-title">Asesor&iacute;a de Producto</h3>
+                    </div>
+                    <span class="phase-price">&euro;5.000 - &euro;8.500</span>
+                </div>
+
+                <table>
+                    <tr>
+                        <td>Revisi&oacute;n de portfolio</td>
+                        <td class="price">&euro;1.500 - &euro;2.500</td>
+                    </tr>
+                    <tr>
+                        <td>Propuestas de mejora</td>
+                        <td class="price">&euro;2.000 - &euro;3.500</td>
+                    </tr>
+                    <tr>
+                        <td>Alineaci&oacute;n producto-marca</td>
+                        <td class="price">&euro;1.500 - &euro;2.500</td>
+                    </tr>
+                </table>
+
+                <div class="deliverables">
+                    <h4>Entregables</h4>
+                    <ul>
+                        <li>Informe de auditor&iacute;a de portfolio</li>
+                        <li>Documento de recomendaciones</li>
+                        <li>Guidelines producto-marca</li>
+                    </ul>
+                </div>
+                <span class="duration">2-3 semanas</span>
+            </div>
+
+            <!-- Fase 7 -->
+            <div class="phase-card">
+                <div class="phase-header">
+                    <div>
+                        <span class="phase-number">07</span>
+                        <h3 class="phase-title">Gesti&oacute;n y Coordinaci&oacute;n</h3>
+                    </div>
+                    <span class="phase-price">&euro;5.500 - &euro;10.000</span>
+                </div>
+
+                <table>
+                    <tr>
+                        <td>Project Management</td>
+                        <td class="price">&euro;4.000 - &euro;7.000</td>
+                    </tr>
+                    <tr>
+                        <td>Coordinaci&oacute;n de proveedores</td>
+                        <td class="price">&euro;1.500 - &euro;3.000</td>
+                    </tr>
+                    <tr>
+                        <td>Reuniones de seguimiento</td>
+                        <td class="price">Incluido</td>
+                    </tr>
+                    <tr>
+                        <td>Control de entregables</td>
+                        <td class="price">Incluido</td>
+                    </tr>
+                </table>
+                <span class="duration">Durante todo el proyecto</span>
+            </div>
+
+            <!-- Fase 8 -->
+            <div class="phase-card">
+                <div class="phase-header">
+                    <div>
+                        <span class="phase-number">08</span>
+                        <h3 class="phase-title">Soporte Post-lanzamiento</h3>
+                    </div>
+                    <span class="phase-price">&euro;3.800 - &euro;8.000 /mes</span>
+                </div>
+
+                <table>
+                    <tr>
+                        <td>Mantenimiento web</td>
+                        <td class="price">&euro;500 - &euro;1.000 /mes</td>
+                    </tr>
+                    <tr>
+                        <td>Gesti&oacute;n de redes</td>
+                        <td class="price">&euro;1.500 - &euro;3.000 /mes</td>
+                    </tr>
+                    <tr>
+                        <td>Campa&ntilde;as de marketing</td>
+                        <td class="price">&euro;1.000 - &euro;2.500 /mes</td>
+                    </tr>
+                    <tr>
+                        <td>Optimizaci&oacute;n ecommerce</td>
+                        <td class="price">&euro;800 - &euro;1.500 /mes</td>
+                    </tr>
+                </table>
+                <span class="duration">M&iacute;nimo recomendado: 3-6 meses</span>
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Opciones de Paquetes</h2>
+
+            <div class="packages">
+                <div class="package">
+                    <h3 class="package-name">Esencial</h3>
+                    <p class="package-price">&euro;65.000 - &euro;85.000</p>
+                    <ul class="package-features">
+                        <li>Estrategia de marca simplificada</li>
+                        <li>Identidad visual b&aacute;sica</li>
+                        <li>Web ecommerce est&aacute;ndar (Shopify)</li>
+                        <li>Kit b&aacute;sico redes sociales</li>
+                        <li>Sesi&oacute;n fotogr&aacute;fica (1 d&iacute;a)</li>
+                    </ul>
+                </div>
+
+                <div class="package recommended">
+                    <h3 class="package-name">Profesional</h3>
+                    <p class="package-price">&euro;120.000 - &euro;160.000</p>
+                    <ul class="package-features">
+                        <li>Estrategia completa</li>
+                        <li>Identidad de marca completa</li>
+                        <li>Web ecommerce profesional</li>
+                        <li>Estrategia de redes completa</li>
+                        <li>Producci&oacute;n foto + video b&aacute;sico</li>
+                        <li>Estrategia comercial</li>
+                        <li>Gesti&oacute;n de proyecto</li>
+                    </ul>
+                </div>
+
+                <div class="package">
+                    <h3 class="package-name">Premium</h3>
+                    <p class="package-price">&euro;180.000 - &euro;220.000</p>
+                    <ul class="package-features">
+                        <li>Todo lo del paquete Profesional</li>
+                        <li>Producci&oacute;n audiovisual extendida</li>
+                        <li>Consultor&iacute;a producto avanzada</li>
+                        <li>Desarrollo web custom</li>
+                        <li>Soporte 6 meses incluido</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Timeline del Proyecto</h2>
+
+            <div class="timeline">
+                <div class="timeline-visual">
+                    <div class="timeline-month">Mes 1</div>
+                    <div class="timeline-month">Mes 2</div>
+                    <div class="timeline-month">Mes 3</div>
+                    <div class="timeline-month">Mes 4</div>
+                    <div class="timeline-month">Mes 5</div>
+                </div>
+
+                <div class="timeline-bars">
+                    <div class="timeline-bar">
+                        <span class="timeline-bar-label">Estrategia</span>
+                        <div class="timeline-bar-track">
+                            <div class="timeline-bar-fill" style="left: 0; width: 35%;"></div>
+                        </div>
+                    </div>
+                    <div class="timeline-bar">
+                        <span class="timeline-bar-label">Identidad</span>
+                        <div class="timeline-bar-track">
+                            <div class="timeline-bar-fill" style="left: 15%; width: 35%;"></div>
+                        </div>
+                    </div>
+                    <div class="timeline-bar">
+                        <span class="timeline-bar-label">Web & Ecommerce</span>
+                        <div class="timeline-bar-track">
+                            <div class="timeline-bar-fill" style="left: 35%; width: 55%;"></div>
+                        </div>
+                    </div>
+                    <div class="timeline-bar">
+                        <span class="timeline-bar-label">Redes Sociales</span>
+                        <div class="timeline-bar-track">
+                            <div class="timeline-bar-fill" style="left: 40%; width: 20%;"></div>
+                        </div>
+                    </div>
+                    <div class="timeline-bar">
+                        <span class="timeline-bar-label">Contenidos</span>
+                        <div class="timeline-bar-track">
+                            <div class="timeline-bar-fill" style="left: 50%; width: 30%;"></div>
+                        </div>
+                    </div>
+                    <div class="timeline-bar">
+                        <span class="timeline-bar-label">Estrategia Comercial</span>
+                        <div class="timeline-bar-track">
+                            <div class="timeline-bar-fill" style="left: 20%; width: 30%;"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <p style="text-align: center; margin-top: 30px; color: var(--color-text-light); font-size: 0.9rem;">
+                    <strong>Duraci&oacute;n total estimada:</strong> 4-5 meses hasta lanzamiento
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Condiciones</h2>
+
+            <div class="conditions-grid">
+                <div class="condition-box">
+                    <h4>Forma de Pago</h4>
+                    <ul>
+                        <li><strong>30%</strong> a la firma del contrato</li>
+                        <li><strong>30%</strong> al aprobar identidad de marca</li>
+                        <li><strong>30%</strong> al lanzamiento de la web</li>
+                        <li><strong>10%</strong> a los 30 d&iacute;as post-lanzamiento</li>
+                    </ul>
+                </div>
+
+                <div class="condition-box">
+                    <h4>No Incluido</h4>
+                    <ul>
+                        <li>Inversi&oacute;n en publicidad (Ads)</li>
+                        <li>Licencias de software</li>
+                        <li>Hosting y dominio</li>
+                        <li>Traducciones a otros idiomas</li>
+                        <li>Desarrollo de App m&oacute;vil</li>
+                        <li>Integraciones ERP/CRM espec&iacute;ficas</li>
+                        <li>Registro de marca OEPM/EUIPO</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="notes" style="margin-top: 30px;">
+                <h4 style="font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--color-text-light); margin-bottom: 15px;">Notas Importantes</h4>
+                <ul>
+                    <li><strong>Rangos de precios:</strong> Reflejan variabilidad seg&uacute;n complejidad, n&uacute;mero de productos y requerimientos t&eacute;cnicos.</li>
+                    <li><strong>Producci&oacute;n:</strong> Los costes de producci&oacute;n foto/video son los m&aacute;s variables seg&uacute;n localizaci&oacute;n y complejidad.</li>
+                    <li><strong>Ecommerce:</strong> El rango de web depende de la plataforma (Shopify vs. custom) y funcionalidades espec&iacute;ficas.</li>
+                    <li><strong>Escalabilidad:</strong> Este presupuesto contempla un lanzamiento inicial. Expansi&oacute;n a otros mercados requiere inversi&oacute;n adicional.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>Este documento es orientativo. Los precios pueden variar seg&uacute;n requerimientos espec&iacute;ficos.</p>
+            <p class="validity">Validez: 30 d&iacute;as desde emisi&oacute;n</p>
+        </div>
+    </footer>
+
+</body>
+</html>
